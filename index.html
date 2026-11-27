@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You & Me ♡</title>
+<style>
+* {box-sizing:border-box}
+body {
+ margin:0;
+ font-family:Georgia,serif;
+ background:#f1f8ff;
+ color:#456b90;
+ text-align:center;
+}
+header {
+ padding:25px;
+ background:#dceeff;
+}
+.hero {
+ padding:85px 15px;
+ background:linear-gradient(#d5eaff,#f5faff);
+}
+.hero h1 {font-size:48px}
+.hero p {line-height:2}
+section {
+ max-width:650px;
+ margin:35px auto;
+ padding:20px;
+}
+.card {
+ background:white;
+ padding:25px;
+ margin:18px 0;
+ border-radius:22px;
+ box-shadow:0 5px 25px #b7d7ef55;
+}
+button {
+ background:#85b5e1;
+ color:white;
+ border:0;
+ padding:12px 20px;
+ border-radius:20px;
+}
+input,textarea {
+ width:100%;
+ padding:13px;
+ border:1px solid #c9def1;
+ border-radius:12px;
+ margin:10px 0;
+}
+textarea {min-height:100px}
+.item {
+ background:#edf6ff;
+ padding:13px;
+ margin:10px;
+ border-radius:12px;
+ overflow-wrap:anywhere;
+}
+footer {
+ background:#dceeff;
+ padding:30px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h2>Our Little Universe ♡</h2>
+</header>
+
+<div class="hero">
+<h1>You & Me</h1>
+<p>Two souls, one little universe.</p>
+<p>☁️ ♡ ☁️</p>
+<p>A little place for our memories.</p>
+</div>
+
+<section>
+<div class="card">
+<h2>Our Story ♡</h2>
+<p>Every little moment has a story.</p>
+<p>And this is ours.</p>
+</div>
+
+<div class="card">
+<h2>Our Days ☁</h2>
+<p>Choose the day our story began.</p>
+<input type="date" id="date">
+<h2 id="count">♡</h2>
+</div>
+
+<div class="card">
+<h2>Memory Box</h2>
+<textarea id="memory" placeholder="Write a memory..."></textarea>
+<button onclick="saveMemory()">Save memory ♡</button>
+<div id="memories"></div>
+</div>
+
+<div class="card">
+<h2>Letters 💌</h2>
+<textarea id="letter" placeholder="A little letter for you..."></textarea>
+<button onclick="saveLetter()">Save letter ♡</button>
+<div id="letters"></div>
+</div>
+</section>
+
+<footer>
+<p>Made with love ♡</p>
+<p>You & Me — Forever in our little universe.</p>
+</footer>
+
+<script>
+function saveMemory(){
+ let v=document.getElementById('memory').value.trim();
+ if(!v)return;
+ let p=document.createElement('div');
+ p.className='item';
+ p.textContent='♡ '+v;
+ document.getElementById('memories').appendChild(p);
+ document.getElementById('memory').value='';
+}
+function saveLetter(){
+ let v=document.getElementById('letter').value.trim();
+ if(!v)return;
+ let p=document.createElement('div');
+ p.className='item';
+ p.textContent='💌 '+v;
+ document.getElementById('letters').appendChild(p);
+ document.getElementById('letter').value='';
+}
+document.getElementById('date').addEventListener('change',function(){
+ let start=new Date(this.value+'T00:00:00');
+ let today=new Date();
+ today.setHours(0,0,0,0);
+ let days=Math.floor((today-start)/86400000);
+ document.getElementById('count').textContent=
+ days>=0?days+' Days ♡':'♡';
+});
+</script>
+</body>
+</html>
